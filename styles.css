@@ -274,3 +274,9 @@ body.tv-theatre .tv-nownext { position: fixed; left: 0; right: 0; bottom: 0; z-i
   .guide-strip { width: 48px; flex: 0 0 48px; }
   .tv-controls-right { justify-content: flex-start; }
 }
+
+/* dada R0 moves: TV has one music control; the fixed music pill does not hide the last rows on small screens */
+body:has(#tv-player) #music-toggle { display: none; }
+@media (max-width: 900px) {
+  .ds-247420 .app-main { padding-bottom: 72px; }
+}
