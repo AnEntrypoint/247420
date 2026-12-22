@@ -13,7 +13,7 @@ SPA with hash routing (`#/home` `#/projects` `#/p/<code>` `#/chat` `#/chat/<chan
 
 | File | Role |
 |---|---|
-| `lib/components.js` | Home, projects, project, skills, blog, oscraft pages + the route map. `Shell()` (also `window.__shell`, so `chat.js`/`community.js`/`tv-page.js` reuse chrome without a circular import) wraps `AppShell` with the nav and a crumb whose right slot holds the music toggle (icon-only at <=480px). Router comes from the SDK. |
+| `lib/components.js` | Home, projects, project, skills, blog, oscraft pages + the route map. `Shell()` (also `window.__shell`, so `chat.js`/`community.js`/`tv-page.js` reuse chrome without a circular import) wraps `AppShell` with the nav and a crumb whose right slot holds the music toggle (icon-only at <=480px; omitted on `#/tv`, where music is paused). Router comes from the SDK. |
 | `lib/room.js` | Single source for the server: `ROOM` (zellous server id, guild id, invite code, relays), `DISCORD_INVITE`, zellous/discord deep links, and `loadRoom()` (live state, see "Community and the zellous bridge"). `verify.mjs` fails if any other file hardcodes an invite or zellous URL. |
 | `lib/chat.js` | `#/chat` (zellous embedded in a keyed iframe), `RoomPanel`, `ChannelsPanel`, bridge/trust fact panels. |
 | `lib/community.js` | CommunityPage + `JoinLink`; blog cache loader (error-first: a failed fetch logs and sets `blogError()`). |
