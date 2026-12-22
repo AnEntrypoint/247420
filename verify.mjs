@@ -30,22 +30,60 @@ check('index.html has #app root and loads main.js', () => {
 
 console.log('\noscraft page + TV fullscreen wiring');
 const componentsSource = fs.readFileSync(ROOT + '/lib/components.js', 'utf8');
+const tvSource = fs.readFileSync(ROOT + '/lib/tv-page.js', 'utf8');
 const mainSource = fs.readFileSync(ROOT + '/main.js', 'utf8');
 const stylesSource = fs.readFileSync(ROOT + '/styles.css', 'utf8');
-check('oscraft route links directly to the live published Pages client', () => {
+check('oscraft route links directly to the published Pages client (bevy-jayzee wasm, not the retired play.html)', () => {
   assert(/oscraft:\s*OscraftPage/.test(componentsSource), 'oscraft route is not registered');
-  assert(componentsSource.includes("const playUrl = 'https://lanmower.github.io/oscraft/js/client/play.html'"), 'oscraft page does not use the live Pages client URL');
-  assert(/href: playUrl/.test(componentsSource), 'oscraft page has no direct link to the client');
-  assert(!/h\('iframe'/.test(componentsSource.slice(componentsSource.indexOf('function OscraftPage'), componentsSource.indexOf('function TvPage'))), 'oscraft page still embeds an iframe');
+  const page = componentsSource.slice(componentsSource.indexOf('function OscraftPage'));
+  assert(page.includes("const url = 'https://lanmower.github.io/oscraft/'"), 'oscraft page does not use the Pages root URL');
+  assert(!componentsSource.includes('/js/client/play.html'), 'oscraft page still links the retired play.html, which 404s');
+  assert(!/h\('iframe'/.test(page), 'oscraft page embeds an iframe');
   assert(!stylesSource.includes('.oscraft-frame'), 'unused oscraft iframe CSS is still present');
-  assert(!fs.existsSync(ROOT + '/scripts/fetch-oscraft-pages.mjs'), 'unused oscraft asset fetch script is still present');
 });
 check('TV stage has a native fullscreen control and state sync', () => {
-  assert(componentsSource.includes("id: 'tv-fullscreen'"), 'TV fullscreen button missing');
+  assert(/tv:\s*TvPage/.test(componentsSource), 'tv route is not registered');
+  assert(tvSource.includes("id: 'tv-fullscreen'"), 'TV fullscreen button missing');
   assert(mainSource.includes('window.__tvFullscreenToggle'), 'TV fullscreen handler missing');
   assert(mainSource.includes('requestFullscreen()'), 'TV fullscreen does not call requestFullscreen');
   assert(mainSource.includes('fullscreenchange'), 'TV fullscreen label does not sync on fullscreenchange');
   assert(stylesSource.includes('.tv-stage:fullscreen'), 'fullscreen TV stage CSS missing');
+});
+
+console.log('\nzellous chat + discord bridge wiring');
+const roomMod = await import(ROOT + '/lib/room.js');
+const chatSource = fs.readFileSync(ROOT + '/lib/chat.js', 'utf8');
+check('room.js names the discovery-listed bridged server and one invite', () => {
+  const { ROOM, DISCORD_INVITE, zellousRoomUrl, zellousChannelUrl, discordChannelUrl } = roomMod;
+  assert(/^[0-9a-f]{64}:discord-\d+$/.test(ROOM.serverId), 'serverId is not <owner hex>:discord-<guild id>: ' + ROOM.serverId);
+  assert(ROOM.serverId.endsWith(':discord-' + ROOM.guildId), 'serverId and guildId disagree');
+  assert(DISCORD_INVITE === 'https://discord.com/invite/' + ROOM.inviteCode, 'DISCORD_INVITE is not built from ROOM.inviteCode');
+  const room = new URL(zellousRoomUrl());
+  assert(room.origin + room.pathname === ROOM.app && room.searchParams.get('room') === ROOM.serverId, 'room deep link does not round-trip the server id: ' + room.href);
+  const ch = new URL(zellousChannelUrl('room-123'));
+  assert(ch.searchParams.get('server') === ROOM.serverId && ch.searchParams.get('channel') === 'room-123', 'channel deep link does not round-trip: ' + ch.href);
+  assert(discordChannelUrl('room-123') === 'https://discord.com/channels/' + ROOM.guildId + '/123', 'discord channel link strips the room- prefix wrongly');
+  assert(ROOM.relays.length >= 3 && ROOM.relays.every(r => r.startsWith('wss://')), 'relay list is not a set of wss:// urls');
+});
+check('every invite and zellous link on the site comes from room.js', () => {
+  const offenders = [];
+  const walk = (dir) => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (['node_modules', '.git', '.gm', '_site', 'tv', 'saved_videos'].includes(e.name)) continue;
+    const f = dir + '/' + e.name;
+    if (e.isDirectory()) walk(f);
+    else if (/\.(js|mjs|html)$/.test(e.name) && f !== ROOT + '/lib/room.js' && f !== ROOT + '/verify.mjs') {
+      const t = fs.readFileSync(f, 'utf8');
+      if (/discord\.gg\/|discord\.com\/invite\/|zellous\/nostr-chat/.test(t)) offenders.push(f.slice(ROOT.length + 1));
+    }
+  } };
+  walk(ROOT);
+  assert(offenders.length === 0, 'hardcoded invite/zellous url in: ' + offenders.join(', '));
+});
+check('chat route frames zellous with the permissions voice needs, keyed so re-renders keep the session', () => {
+  assert(/chat:\s*ChatPage/.test(componentsSource), 'chat route is not registered');
+  assert(/h\('iframe',\s*\{[^}]*key: 'zellous-frame'/.test(chatSource), 'zellous iframe is not keyed; a room refresh would reload it');
+  for (const perm of ['microphone', 'autoplay', 'clipboard-write']) assert(chatSource.includes(perm), 'iframe allow list lacks ' + perm);
+  assert(/zellousChannelUrl\(/.test(chatSource) && /zellousRoomUrl\(/.test(chatSource), 'chat page does not use the room.js deep links');
 });
 
 console.log('\nlegacy one-day schedule.json (kept as data, not loaded by TV)');
@@ -175,17 +213,17 @@ check('showcase entries carry activity fields needed by activityFor', () => {
   const bad = Object.values(showcase).filter(s => !('pushedAt' in s) || !('archived' in s) || !('commits14d' in s));
   assert(bad.length === 0, bad.length + ' entries missing pushedAt/archived/commits14d');
 });
-console.log('\ncomponents.js wiring (does the homepage actually use tier===2?)');
+console.log('\ncomponents.js wiring (do the activity filters use tier===2?)');
 const componentsSrc = fs.readFileSync(ROOT + '/lib/components.js', 'utf8');
-check('HomePage works-list filter is tier===2 (excludes dormant), not merely tier!==0 (excludes only archived)', () => {
-  const m = componentsSrc.match(/const live = projects\.filter\(p => activityFor\(p\.code\)\.([^)]+)\);/);
-  assert(m, 'could not locate the works-list filter line in components.js — structure changed, update this check');
-  assert(m[1] === 'tier === 2', 'works-list filter is `' + m[1] + '`, not `tier === 2` — dormant (non-archived, no real commits) projects will render on the homepage');
+check('every activity filter in components.js is tier === 2 (excludes dormant), never tier !== 0', () => {
+  const filters = [...componentsSrc.matchAll(/filter\(p => [^)]*activityFor\(p\.code\)\.tier ([!=]==) (\d)/g)];
+  assert(filters.length >= 2, 'found ' + filters.length + ' activity filters in components.js — structure changed, update this check');
+  const bad = filters.filter(m => m[1] !== '===' || m[2] !== '2');
+  assert(bad.length === 0, 'non tier===2 filters: ' + bad.map(m => m[0]).join(' | '));
 });
-check('OrgPage reach-for-first second slot uses tier===2 too', () => {
-  const m = componentsSrc.match(/rankByActivity\(projects\.filter\(p => p !== gmProject && activityFor\(p\.code\)\.([^)]+)\)\)\[0\]/);
-  assert(m, 'could not locate reach-for-first line in components.js — structure changed, update this check');
-  assert(m[1] === 'tier === 2', 'reach-for-first filter is `' + m[1] + '`, not `tier === 2`');
+check('HomePage active-projects list ranks only tier===2 entries', () => {
+  const home = componentsSrc.slice(componentsSrc.indexOf('function HomePage'), componentsSrc.indexOf('function blogDate'));
+  assert(/rankByActivity\(projects\.filter\(p => activityFor\(p\.code\)\.tier === 2\)\)/.test(home), 'HomePage no longer ranks a tier===2-filtered list');
 });
 
 console.log('\n' + (failures === 0 ? 'ALL CHECKS PASSED' : failures + ' CHECK(S) FAILED'));

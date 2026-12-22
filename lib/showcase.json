@@ -2,26 +2,26 @@
   "100": {
     "code": "100",
     "missing": true,
-    "stars": 0,
-    "pushedAt": "2026-11-10T09:02:33Z",
+    "stars": 1,
+    "pushedAt": "2026-12-22T14:31:01Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 100
+    "commits14d": 83
   },
   "101": {
     "code": "101",
     "missing": true,
     "stars": 0,
-    "pushedAt": "2026-11-10T08:30:36Z",
+    "pushedAt": "2026-11-12T19:03:34Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 100
+    "commits14d": 0
   },
   "102": {
     "code": "102",
     "missing": true,
-    "stars": 1,
-    "pushedAt": "2026-11-10T07:12:46Z",
+    "stars": 2,
+    "pushedAt": "2026-12-12T16:21:23Z",
     "archived": false,
     "disabled": false,
     "commits14d": 100
@@ -30,10 +30,10 @@
     "code": "103",
     "missing": true,
     "stars": 0,
-    "pushedAt": "2026-11-07T09:13:07Z",
+    "pushedAt": "2026-11-13T12:32:34Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 100
+    "commits14d": 0
   },
   "104": {
     "code": "104",
@@ -42,16 +42,16 @@
     "pushedAt": "2026-11-08T14:47:28Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 100
+    "commits14d": 0
   },
   "105": {
     "code": "105",
     "missing": true,
     "stars": 1,
-    "pushedAt": "2026-11-05T07:51:11Z",
+    "pushedAt": "2026-12-10T11:58:15Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 100
+    "commits14d": 0
   },
   "106": {
     "code": "106",
@@ -77,10 +77,10 @@
     },
     "home": null,
     "stars": 6,
-    "pushedAt": "2026-11-06T12:13:50Z",
+    "pushedAt": "2026-11-19T11:56:02Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 100
+    "commits14d": 0
   },
   "107": {
     "code": "107",
@@ -89,7 +89,7 @@
     "pushedAt": "2026-11-07T02:01:55Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 39
+    "commits14d": 0
   },
   "108": {
     "code": "108",
@@ -98,16 +98,16 @@
     "pushedAt": "2026-11-07T02:01:58Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 32
+    "commits14d": 0
   },
   "109": {
     "code": "109",
     "missing": true,
     "stars": 0,
-    "pushedAt": "2026-11-09T20:08:14Z",
+    "pushedAt": "2026-12-15T20:11:10Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 24
+    "commits14d": 34
   },
   "110": {
     "code": "110",
@@ -116,7 +116,7 @@
     "pushedAt": "2026-11-07T02:04:30Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 23
+    "commits14d": 0
   },
   "111": {
     "code": "111",
@@ -125,7 +125,7 @@
     "pushedAt": "2026-11-07T13:06:54Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 20
+    "commits14d": 0
   },
   "112": {
     "code": "112",
@@ -134,7 +134,7 @@
     "pushedAt": "2026-11-07T01:54:35Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 16
+    "commits14d": 0
   },
   "113": {
     "code": "113",
@@ -143,7 +143,7 @@
     "pushedAt": "2026-11-08T14:02:35Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 14
+    "commits14d": 0
   },
   "114": {
     "code": "114",
@@ -152,7 +152,7 @@
     "pushedAt": "2026-11-04T15:56:37Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 13
+    "commits14d": 0
   },
   "115": {
     "code": "115",
@@ -161,7 +161,7 @@
     "pushedAt": "2026-11-03T23:01:55Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 11
+    "commits14d": 0
   },
   "116": {
     "code": "116",
@@ -170,7 +170,7 @@
     "pushedAt": "2026-11-07T01:54:44Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 8
+    "commits14d": 0
   },
   "117": {
     "code": "117",
@@ -179,7 +179,7 @@
     "pushedAt": "2026-11-07T02:03:50Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 7
+    "commits14d": 0
   },
   "118": {
     "code": "118",
@@ -272,7 +272,7 @@
     "pushedAt": "2026-11-07T02:02:49Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 7
+    "commits14d": 0
   },
   "119": {
     "code": "119",
@@ -281,7 +281,7 @@
     "pushedAt": "2026-11-08T14:49:50Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 6
+    "commits14d": 0
   },
   "120": {
     "code": "120",
@@ -290,25 +290,25 @@
     "pushedAt": "2026-10-29T11:43:00Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 4
+    "commits14d": 0
   },
   "121": {
     "code": "121",
     "missing": true,
     "stars": 1,
-    "pushedAt": "2026-10-28T13:40:15Z",
+    "pushedAt": "2026-12-11T17:20:40Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 4
+    "commits14d": 78
   },
   "122": {
     "code": "122",
     "missing": true,
     "stars": 0,
-    "pushedAt": "2026-11-03T10:29:07Z",
+    "pushedAt": "2026-11-16T17:53:13Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 6
+    "commits14d": 0
   },
   "123": {
     "code": "123",
@@ -1001,16 +1001,16 @@
     "pushedAt": "2026-11-10T01:45:36Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 4
+    "commits14d": 0
   },
   "124": {
     "code": "124",
     "missing": true,
     "stars": 0,
-    "pushedAt": "2026-11-07T02:04:37Z",
+    "pushedAt": "2026-12-13T16:57:57Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 2
+    "commits14d": 46
   },
   "125": {
     "code": "125",
@@ -1019,7 +1019,7 @@
     "pushedAt": "2026-11-07T02:16:49Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 2
+    "commits14d": 0
   },
   "126": {
     "code": "126",
@@ -1028,22 +1028,148 @@
     "pushedAt": "2026-11-07T02:03:16Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 4
+    "commits14d": 0
   },
-  "127": {
-    "code": "127",
+  "128": {
+    "code": "128",
     "missing": true,
-    "stars": 0,
-    "pushedAt": "2026-11-07T02:03:53Z",
+    "stars": 1,
+    "pushedAt": "2026-12-22T12:45:10Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 2
+    "commits14d": 100
+  },
+  "129": {
+    "code": "129",
+    "missing": true,
+    "stars": 0,
+    "pushedAt": "2026-12-22T12:50:12Z",
+    "archived": false,
+    "disabled": false,
+    "commits14d": 100
+  },
+  "130": {
+    "code": "130",
+    "missing": true,
+    "stars": 0,
+    "pushedAt": "2026-12-22T12:30:45Z",
+    "archived": false,
+    "disabled": false,
+    "commits14d": 100
+  },
+  "131": {
+    "code": "131",
+    "missing": true,
+    "stars": 2,
+    "pushedAt": "2026-12-13T14:41:50Z",
+    "archived": false,
+    "disabled": false,
+    "commits14d": 100
+  },
+  "132": {
+    "code": "132",
+    "missing": true,
+    "stars": 0,
+    "pushedAt": "2026-12-13T14:01:41Z",
+    "archived": false,
+    "disabled": false,
+    "commits14d": 72
+  },
+  "133": {
+    "code": "133",
+    "missing": true,
+    "stars": 0,
+    "pushedAt": "2026-12-20T21:18:43Z",
+    "archived": false,
+    "disabled": false,
+    "commits14d": 57
+  },
+  "134": {
+    "code": "134",
+    "missing": true,
+    "stars": 0,
+    "pushedAt": "2026-12-14T12:19:39Z",
+    "archived": false,
+    "disabled": false,
+    "commits14d": 35
+  },
+  "135": {
+    "code": "135",
+    "missing": true,
+    "stars": 0,
+    "pushedAt": "2026-12-19T19:58:52Z",
+    "archived": false,
+    "disabled": false,
+    "commits14d": 29
+  },
+  "136": {
+    "code": "136",
+    "missing": true,
+    "stars": 0,
+    "pushedAt": "2026-12-09T12:38:14Z",
+    "archived": false,
+    "disabled": false,
+    "commits14d": 26
+  },
+  "137": {
+    "code": "137",
+    "missing": true,
+    "stars": 0,
+    "pushedAt": "2026-12-22T11:57:18Z",
+    "archived": false,
+    "disabled": false,
+    "commits14d": 15
+  },
+  "138": {
+    "code": "138",
+    "missing": true,
+    "stars": 0,
+    "pushedAt": "2026-12-15T16:53:13Z",
+    "archived": false,
+    "disabled": false,
+    "commits14d": 13
+  },
+  "139": {
+    "code": "139",
+    "missing": true,
+    "stars": 0,
+    "pushedAt": "2026-12-09T23:50:07Z",
+    "archived": false,
+    "disabled": false,
+    "commits14d": 12
+  },
+  "140": {
+    "code": "140",
+    "missing": true,
+    "stars": 0,
+    "pushedAt": "2026-12-10T09:12:25Z",
+    "archived": false,
+    "disabled": false,
+    "commits14d": 4
+  },
+  "141": {
+    "code": "141",
+    "missing": true,
+    "stars": 0,
+    "pushedAt": "2026-12-07T11:00:01Z",
+    "archived": false,
+    "disabled": false,
+    "commits14d": 0
+  },
+  "142": {
+    "code": "142",
+    "missing": true,
+    "stars": 0,
+    "pushedAt": "2026-11-21T04:10:47Z",
+    "archived": false,
+    "disabled": false,
+    "commits14d": 0
   },
   "001": {
     "code": "001",
     "missing": true,
-    "stars": 0,
-    "pushedAt": "2026-11-10T09:01:08Z",
+    "stars": 1,
+    "pushedAt": "2026-12-21T19:20:31Z",
     "archived": false,
     "disabled": false,
     "commits14d": 100
@@ -1202,7 +1328,7 @@
     "pushedAt": "2026-11-01T10:33:52Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 1
+    "commits14d": 0
   },
   "004": {
     "code": "004",
@@ -1311,31 +1437,22 @@
     "pushedAt": "2026-11-01T10:36:37Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 7
+    "commits14d": 0
   },
   "006": {
     "code": "006",
     "missing": true,
     "stars": 0,
-    "pushedAt": "2026-11-05T20:52:37Z",
+    "pushedAt": "2026-11-19T11:44:56Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 66
+    "commits14d": 0
   },
   "009": {
     "code": "009",
     "missing": true,
     "stars": 0,
-    "pushedAt": "2026-11-05T17:28:38Z",
-    "archived": false,
-    "disabled": false,
-    "commits14d": 22
-  },
-  "010": {
-    "code": "010",
-    "missing": true,
-    "stars": 1,
-    "pushedAt": "2026-10-05T20:06:30Z",
+    "pushedAt": "2026-11-19T11:44:07Z",
     "archived": false,
     "disabled": false,
     "commits14d": 0
@@ -1344,61 +1461,43 @@
     "code": "017",
     "missing": true,
     "stars": 1,
-    "pushedAt": "2026-11-07T09:36:24Z",
+    "pushedAt": "2026-12-12T16:36:36Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 1
+    "commits14d": 5
   },
   "018": {
     "code": "018",
     "missing": true,
     "stars": 1,
-    "pushedAt": "2026-11-07T01:54:50Z",
+    "pushedAt": "2026-12-22T14:09:38Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 31
+    "commits14d": 100
   },
   "019": {
     "code": "019",
     "missing": true,
     "stars": 0,
-    "pushedAt": "2026-11-10T01:52:27Z",
+    "pushedAt": "2026-12-17T15:01:49Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 15
+    "commits14d": 12
   },
   "020": {
     "code": "020",
     "missing": true,
     "stars": 1,
-    "pushedAt": "2026-11-07T01:54:55Z",
+    "pushedAt": "2026-12-01T12:36:07Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 1
+    "commits14d": 0
   },
   "086": {
     "code": "086",
     "missing": true,
     "stars": 1,
-    "pushedAt": "2026-11-06T09:29:21Z",
-    "archived": false,
-    "disabled": false,
-    "commits14d": 100
-  },
-  "093": {
-    "code": "093",
-    "missing": true,
-    "stars": 0,
-    "pushedAt": "2026-11-10T06:58:51Z",
-    "archived": false,
-    "disabled": false,
-    "commits14d": 96
-  },
-  "014": {
-    "code": "014",
-    "missing": true,
-    "stars": 1,
-    "pushedAt": "2026-10-05T20:06:43Z",
+    "pushedAt": "2026-11-19T11:44:52Z",
     "archived": false,
     "disabled": false,
     "commits14d": 0
@@ -1410,7 +1509,7 @@
     "pushedAt": "2026-11-01T14:31:00Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 2
+    "commits14d": 0
   },
   "089": {
     "code": "089",
@@ -1419,7 +1518,7 @@
     "pushedAt": "2026-11-01T10:33:47Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 2
+    "commits14d": 0
   },
   "090": {
     "code": "090",
@@ -1437,7 +1536,7 @@
     "pushedAt": "2026-11-01T10:34:02Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 2
+    "commits14d": 0
   },
   "092": {
     "code": "092",
@@ -1446,7 +1545,7 @@
     "pushedAt": "2026-11-01T10:33:56Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 2
+    "commits14d": 0
   },
   "030": {
     "code": "030",
@@ -1472,241 +1571,44 @@
       "category": "voice"
     },
     "home": null,
-    "stars": 0,
-    "pushedAt": "2026-11-05T12:25:17Z",
+    "stars": 3,
+    "pushedAt": "2026-12-20T21:56:37Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 2
+    "commits14d": 44
   },
   "031": {
     "code": "031",
     "missing": true,
     "stars": 0,
-    "pushedAt": "2026-10-24T13:53:27Z",
+    "pushedAt": "2026-12-22T12:46:12Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 0
+    "commits14d": 44
   },
   "094": {
     "code": "094",
     "missing": true,
     "stars": 0,
-    "pushedAt": "2026-11-09T10:10:32Z",
+    "pushedAt": "2026-12-22T14:40:01Z",
     "archived": false,
     "disabled": false,
     "commits14d": 100
   },
-  "042": {
-    "code": "042",
-    "src": "https://anentrypoint.github.io/codebasesearch/",
-    "site": {
-      "title": "codebasesearch",
-      "tagline": "codebase-wide semantic search",
-      "description": "index a whole codebase, ask it questions in english. companion to rs-search for the JS side.",
-      "repo": "https://github.com/AnEntrypoint/codebasesearch",
-      "url": "https://anentrypoint.github.io/codebasesearch",
-      "year": 2026,
-      "keywords": [
-        "search",
-        "codebase",
-        "247420",
-        "anentrypoint"
-      ],
-      "accent_from": "#79c0ff",
-      "accent_to": "#bc8cff",
-      "glyph": "⌗",
-      "code": "042",
-      "category": "data"
-    },
-    "home": {
-      "id": "home",
-      "title": "Home",
-      "hero": {
-        "heading": "codebasesearch",
-        "subheading": "codebase-wide semantic search",
-        "body": "index a whole codebase, ask it questions in english. companion to rs-search for the JS side.",
-        "badges": [
-          {
-            "label": "search"
-          },
-          {
-            "label": "codebase"
-          },
-          {
-            "label": "data"
-          }
-        ],
-        "ctas": [
-          {
-            "label": "GitHub",
-            "href": "https://github.com/AnEntrypoint/codebasesearch",
-            "primary": true
-          },
-          {
-            "label": "247420",
-            "href": "https://247420.xyz"
-          }
-        ]
-      },
-      "features": {
-        "heading": "Why codebasesearch",
-        "items": [
-          {
-            "name": "search",
-            "desc": "flagship trait of codebasesearch."
-          },
-          {
-            "name": "codebase",
-            "desc": "core capability of codebasesearch."
-          }
-        ]
-      },
-      "quickstart": {
-        "heading": "Quick start",
-        "lines": [
-          {
-            "kind": "cmt",
-            "text": "# source"
-          },
-          {
-            "kind": "cmd",
-            "text": "git clone https://github.com/AnEntrypoint/codebasesearch.git"
-          }
-        ]
-      }
-    },
-    "stars": 4,
-    "pushedAt": "2026-08-30T10:32:45Z",
-    "archived": false,
-    "disabled": false,
-    "commits14d": 0
-  },
   "044": {
     "code": "044",
     "missing": true,
-    "stars": 0,
-    "pushedAt": "2026-09-21T06:04:34Z",
+    "stars": 2,
+    "pushedAt": "2026-12-22T14:31:53Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 0
-  },
-  "097": {
-    "code": "097",
-    "missing": true,
-    "stars": 0,
-    "pushedAt": "2026-10-07T16:06:22Z",
-    "archived": false,
-    "disabled": false,
-    "commits14d": 0
-  },
-  "098": {
-    "code": "098",
-    "missing": true,
-    "stars": 1,
-    "pushedAt": "2026-10-06T15:38:52Z",
-    "archived": false,
-    "disabled": false,
-    "commits14d": 0
-  },
-  "050": {
-    "code": "050",
-    "missing": true,
-    "stars": 0,
-    "pushedAt": "2026-09-20T16:58:50Z",
-    "archived": false,
-    "disabled": false,
-    "commits14d": 0
+    "commits14d": 11
   },
   "051": {
     "code": "051",
     "missing": true,
     "stars": 1,
-    "pushedAt": "2026-11-07T20:50:04Z",
-    "archived": false,
-    "disabled": false,
-    "commits14d": 4
-  },
-  "054": {
-    "code": "054",
-    "src": "https://anentrypoint.github.io/agent-gsuite/",
-    "site": {
-      "title": "agent-gsuite",
-      "tagline": "gsuite tools for agents",
-      "description": "Google Workspace integrations packaged as agent tools. mail, docs, calendar.",
-      "repo": "https://github.com/AnEntrypoint/agent-gsuite",
-      "url": "https://anentrypoint.github.io/agent-gsuite",
-      "year": 2026,
-      "keywords": [
-        "agents",
-        "gsuite",
-        "247420",
-        "anentrypoint"
-      ],
-      "accent_from": "#ffa657",
-      "accent_to": "#f0883e",
-      "glyph": "⊙",
-      "code": "054",
-      "category": "tooling"
-    },
-    "home": {
-      "id": "home",
-      "title": "Home",
-      "hero": {
-        "heading": "agent-gsuite",
-        "subheading": "gsuite tools for agents",
-        "body": "Google Workspace integrations packaged as agent tools. mail, docs, calendar.",
-        "badges": [
-          {
-            "label": "agents"
-          },
-          {
-            "label": "gsuite"
-          },
-          {
-            "label": "tooling"
-          }
-        ],
-        "ctas": [
-          {
-            "label": "GitHub",
-            "href": "https://github.com/AnEntrypoint/agent-gsuite",
-            "primary": true
-          },
-          {
-            "label": "247420",
-            "href": "https://247420.xyz"
-          }
-        ]
-      },
-      "features": {
-        "heading": "Why agent-gsuite",
-        "items": [
-          {
-            "name": "agents",
-            "desc": "flagship trait of agent-gsuite."
-          },
-          {
-            "name": "gsuite",
-            "desc": "core capability of agent-gsuite."
-          }
-        ]
-      },
-      "quickstart": {
-        "heading": "Quick start",
-        "lines": [
-          {
-            "kind": "cmt",
-            "text": "# source"
-          },
-          {
-            "kind": "cmd",
-            "text": "git clone https://github.com/AnEntrypoint/agent-gsuite.git"
-          }
-        ]
-      }
-    },
-    "stars": 1,
-    "pushedAt": "2026-09-28T18:25:06Z",
+    "pushedAt": "2026-11-17T09:32:31Z",
     "archived": false,
     "disabled": false,
     "commits14d": 0
@@ -1715,25 +1617,7 @@
     "code": "056",
     "missing": true,
     "stars": 0,
-    "pushedAt": "2026-11-08T08:58:19Z",
-    "archived": false,
-    "disabled": false,
-    "commits14d": 1
-  },
-  "085": {
-    "code": "085",
-    "missing": true,
-    "stars": 0,
-    "pushedAt": "2026-10-08T10:02:23Z",
-    "archived": false,
-    "disabled": false,
-    "commits14d": 0
-  },
-  "095": {
-    "code": "095",
-    "missing": true,
-    "stars": 1,
-    "pushedAt": "2026-10-12T08:15:56Z",
+    "pushedAt": "2026-11-30T16:48:05Z",
     "archived": false,
     "disabled": false,
     "commits14d": 0
@@ -1742,19 +1626,19 @@
     "code": "061",
     "missing": true,
     "stars": 1,
-    "pushedAt": "2026-11-10T06:24:51Z",
+    "pushedAt": "2026-12-16T14:10:28Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 100
+    "commits14d": 1
   },
   "071": {
     "code": "071",
     "missing": true,
     "stars": 0,
-    "pushedAt": "2026-11-10T08:32:22Z",
+    "pushedAt": "2026-12-10T05:48:30Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 2
+    "commits14d": 0
   },
   "072": {
     "code": "072",
@@ -1762,43 +1646,25 @@
     "site": null,
     "home": null,
     "stars": 1,
-    "pushedAt": "2026-11-06T06:41:11Z",
+    "pushedAt": "2026-12-13T12:53:16Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 1
-  },
-  "088": {
-    "code": "088",
-    "missing": true,
-    "stars": 0,
-    "pushedAt": "2026-09-28T14:34:16Z",
-    "archived": false,
-    "disabled": false,
-    "commits14d": 0
-  },
-  "096": {
-    "code": "096",
-    "missing": true,
-    "stars": 0,
-    "pushedAt": "2026-10-02T20:39:46Z",
-    "archived": false,
-    "disabled": false,
-    "commits14d": 0
+    "commits14d": 8
   },
   "084": {
     "code": "084",
     "missing": true,
     "stars": 0,
-    "pushedAt": "2026-10-29T11:41:59Z",
+    "pushedAt": "2026-11-26T14:38:00Z",
     "archived": false,
     "disabled": false,
-    "commits14d": 4
+    "commits14d": 0
   },
   "099": {
     "code": "099",
     "missing": true,
     "stars": 0,
-    "pushedAt": "2026-11-10T08:42:26Z",
+    "pushedAt": "2026-12-13T08:21:48Z",
     "archived": false,
     "disabled": false,
     "commits14d": 100
