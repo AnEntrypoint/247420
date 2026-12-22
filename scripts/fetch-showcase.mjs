@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SWEEP_COMMIT_RE } from './lib/sweep.mjs';
+import { isSubstantive } from './lib/sweep.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
@@ -16,32 +16,29 @@ const SITE_RE = /<script[^>]*id="__site__"[^>]*>([\s\S]*?)<\/script>/;
 const GH_TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
 const GH_HEADERS = { 'User-Agent': 'fetch-showcase', ...(GH_TOKEN ? { Authorization: `Bearer ${GH_TOKEN}` } : {}) };
 
+const apiFailures = [];
+async function githubJson(url) {
+  let r;
+  try { r = await fetch(url, { headers: GH_HEADERS }); }
+  catch (e) { apiFailures.push(`${url}: ${e.message}`); return null; }
+  if (!r.ok) { apiFailures.push(`${url}: HTTP ${r.status}`); return null; }
+  return r.json();
+}
 async function fetchRepoMeta(owner, repo) {
-  try {
-    const r = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
-      headers: GH_HEADERS
-    });
-    if (!r.ok) return null;
-    const data = await r.json();
-    return {
-      stars: data.stargazers_count || 0,
-      pushedAt: data.pushed_at || null,
-      archived: !!data.archived,
-      disabled: !!data.disabled,
-    };
-  } catch (e) { return null; }
+  const data = await githubJson(`https://api.github.com/repos/${owner}/${repo}`);
+  if (!data) return null;
+  return {
+    stars: data.stargazers_count || 0,
+    pushedAt: data.pushed_at || null,
+    archived: !!data.archived,
+    disabled: !!data.disabled,
+  };
 }
 async function fetchRealCommits14d(owner, repo) {
   const since = new Date(Date.now() - 14 * 86400000).toISOString();
-  try {
-    const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/commits?since=${since}&per_page=100`, {
-      headers: GH_HEADERS
-    });
-    if (!r.ok) return 0;
-    const data = await r.json();
-    if (!Array.isArray(data)) return 0;
-    return data.filter(c => !SWEEP_COMMIT_RE.test((c.commit?.message || '').split('\n')[0])).length;
-  } catch (e) { return 0; }
+  const data = await githubJson(`https://api.github.com/repos/${owner}/${repo}/commits?since=${since}&per_page=100`);
+  if (!Array.isArray(data)) return 0;
+  return data.filter(c => isSubstantive((c.commit?.message || '').split('\n')[0])).length;
 }
 
 async function fetchOne(p) {
@@ -66,12 +63,17 @@ async function fetchOne(p) {
       if (!sm) continue;
       const data = JSON.parse(sm[1]);
       return { code: p.code, src: url, site: data.site || null, home: data.home || null, stars, ...activity };
-    } catch (e) {}
+    } catch (e) { console.warn(`showcase: ${url} unreadable: ${e.message}`); }
   }
   return { code: p.code, missing: true, stars, ...activity };
 }
 
 const results = await Promise.all(projects.map(fetchOne));
+if (apiFailures.length) {
+  console.error(`showcase: ${apiFailures.length} GitHub API calls failed, keeping the committed lib/showcase.json`);
+  for (const f of apiFailures.slice(0, 20)) console.error('  ' + f);
+  process.exit(1);
+}
 const showcase = Object.fromEntries(results.map(r => [r.code, r]));
 const found = results.filter(r => !r.missing).length;
 fs.writeFileSync(path.join(root, 'lib/showcase.json'), JSON.stringify(showcase, null, 2));

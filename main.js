@@ -6,23 +6,12 @@ import VideoPlayer from './lib/video.js';
 import Music from './lib/music.js';
 import { renderGuide } from './lib/guide-grid.js';
 import { installTvUi } from './lib/tv-ui.js';
+import { loadRoom, onRoomChange, roomState } from './lib/room.js';
 
 const router = new Router({ fallback: pages.home });
 window.__router = router;
 
 window.__music = new Music();
-const musicToggleEl = document.getElementById('music-toggle');
-function syncMusicToggle() {
-    if (!musicToggleEl) return;
-    musicToggleEl.setAttribute('aria-pressed', window.__music.enabled ? 'true' : 'false');
-    musicToggleEl.title = window.__music.enabled ? 'mute background music' : 'play background music';
-    musicToggleEl.textContent = window.__music.enabled ? 'music: on' : 'music: off';
-    musicToggleEl.classList.toggle('on', window.__music.enabled);
-}
-if (musicToggleEl) {
-    musicToggleEl.addEventListener('click', () => { window.__music.toggle(); syncMusicToggle(); });
-    syncMusicToggle();
-}
 
 Object.entries(pages).forEach(([name, component]) => router.register(name, component));
 
@@ -30,6 +19,11 @@ loadShowcase().then(() => router.render && router.render());
 loadBlogPosts().then(() => router.render && router.render());
 window.__debug.showcase = () => loadShowcase();
 window.__debug.blogPosts = () => loadBlogPosts();
+window.__debug.room = () => roomState();
+onRoomChange(() => router.render());
+const ROOM_ROUTES = /^#\/(home|community|lore|chat)?(\/|$)/;
+function roomRouteActive() { return !location.hash || location.hash === '#/' || ROOM_ROUTES.test(location.hash); }
+setInterval(() => { if (roomRouteActive() && document.visibilityState === 'visible') loadRoom(); }, 60000);
 
 const player = new VideoPlayer();
 window.__debug.videoPlayer = player;
@@ -128,6 +122,7 @@ function handleRouteChange() {
 }
 
 function syncFromHash() {
+    if (roomRouteActive()) loadRoom();
     router.render();
     handleRouteChange();
 }
@@ -142,6 +137,7 @@ async function waitForSdk(timeoutMs = 5000) {
 
 async function init() {
     await waitForSdk();
+    if (roomRouteActive()) loadRoom();
     router.start();
     handleRouteChange();
     window.addEventListener('hashchange', () => setTimeout(syncFromHash, 0));

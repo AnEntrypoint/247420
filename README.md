@@ -1,63 +1,71 @@
 # 247420
 
-the creative department of the internet. a discord community of ~1,300 mercurials
-shipping rough drafts since 2018, the broadcast that pressure-tests the tooling in
-public, and the site you're reading.
+the site for the 247420 discord server and the open-source projects its members
+publish on github as [AnEntrypoint](https://github.com/AnEntrypoint).
 
 live at **[247420.xyz](https://247420.xyz)**.
 
-## the room is on discord
+## the server
 
-the site is the window; the bar is on discord. creatives post, priests riff, the
-eye remixes, someone always ascends — 24 hours a day, 420 ideas a minute. the
-broadcast on the site is fed by what people drop in the room.
+247420 opened on discord in october 2017. the server describes itself as "the brain
+casino. 24 hours a day, 7 days a week, 420 ideas a minute." most of the projects
+listed on the site started as a message in one of its channels.
 
-**[join the discord →](https://discord.com/invite/c9VV59MKNr)**
+there are two ways in:
 
-take your shoes off. the first channel is `welcome-please-remove-shoes` and that's
-the whole onboarding.
+- **discord:** [discord.com/invite/c9VV59MKNr](https://discord.com/invite/c9VV59MKNr)
+- **the browser, no discord account:** [247420.xyz/#/chat](https://247420.xyz/#/chat)
+  opens the server in [zellous](https://github.com/AnEntrypoint/zellous), a chat client
+  that runs on public nostr relays. [zellous-discord](https://github.com/AnEntrypoint/zellous-discord)
+  bridges the two both ways: text, threads, reactions, edits, deletes, and voice. the
+  server is also listed on zellous discover as `247420`.
+
+the home, community and chat pages show the server as it is right now: member and
+online counts from discord's public invite and widget endpoints, who is in voice, the
+bridge's heartbeat, and how many bridged messages each channel saw in the last week,
+read straight from the relays. nothing on those pages is a hardcoded number.
 
 ## what this repo is
 
-a single-page app with no build tools, no bundler, no framework — pure ES6 modules
+a single-page app with no build step, no bundler and no framework: plain ES6 modules
 rendering through the [anentrypoint-design](https://github.com/AnEntrypoint/design)
-SDK. hash-based routing, a 183-week broadcast archive pinned to one UTC week
-clock, and a project catalog that puts the org's actually-active work first.
+SDK, with hash routing.
 
-routes: `#/home` (projects) · `#/community` · `#/lore` · `#/tv` (broadcast) ·
-`#/oscraft` (direct link to the live client) · `#/org` (index) · `#/p/<slug>`
-(project pages).
+| route | what it shows |
+|---|---|
+| `#/home` | the server right now, latest work, the actively developed projects, skills |
+| `#/projects` | the full catalog by category, with active / quiet / archived status |
+| `#/p/<slug>` | one project: what it is, what changed lately, install, metadata |
+| `#/chat` | the server in zellous, embedded; `#/chat/<channel>` opens one channel |
+| `#/community` | the server, its channels, ways in, house rules |
+| `#/tv` | a tv channel on a shared UTC clock, from a 183-week archive |
+| `#/skills` | the agent skills (gm, lean, dada, engage, faiku, pimpmyskill) |
+| `#/blog` | the blog archive |
 
 ## run it
 
 ```bash
 git clone https://github.com/AnEntrypoint/247420
 cd 247420
-python -m http.server 8420    # or any static server
-# open http://localhost:8420
+python -m http.server 8420
 ```
 
-no install step. it runs as-is in a modern browser. `node verify.mjs` runs the
-live verification witness (real code against real data, not a test suite);
-`node scripts/lint-glyphs.mjs` guards against decorative glyphs. both run in
-CI on every push.
+then open http://localhost:8420. there is no install step.
 
-## the projects
+`node verify.mjs` checks the real modules against the real data (it is not a test
+suite), `node scripts/lint-glyphs.mjs` guards against decorative glyphs, and
+`node scripts/check-pipeline.mjs` checks both workflows exist. CI runs all three on
+every push.
 
-everything in the catalog is built, broken, and argued about in the open — no
-whitepapers, more PRs. right now that means gm-family runtimes and installed-build
-checks, jayzee/spoint frame witnesses, ccv/lk voice prosody, mc-420's shared audio
-clock, WebGPU bundles, and the small CLIs that make those pieces reachable. browse
-them at [247420.xyz/#/org](https://247420.xyz/#/org) or straight on
-[github.com/AnEntrypoint](https://github.com/AnEntrypoint).
+## the catalog
+
+`lib/projects.js` lists every project. a project counts as active when its repo had
+at least two substantive commits in the last 14 days; release bumps, org-wide sweeps
+and auto-refresh commits don't count (`scripts/lib/sweep.mjs`).
+`node scripts/sync-catalog.mjs` reports repos to add or drop and never edits the
+catalog itself. the deploy refreshes stars and activity into `lib/showcase.json`.
 
 ## contribute
 
-the projects are open. clone one, run it, tell us where it broke — in the discord
-or a pull request. rough drafts welcome; that's the point.
-
-- **join the room:** [discord.com/invite/c9VV59MKNr](https://discord.com/invite/c9VV59MKNr)
-- **the org:** [github.com/AnEntrypoint](https://github.com/AnEntrypoint)
-- **the broadcast:** [247420.xyz/#/tv](https://247420.xyz/#/tv)
-
-ship the rough draft. humor is load-bearing. document honestly.
+clone a project, run it, and say where it broke: in the chat, on discord, or in an
+issue or pull request on the repo.
