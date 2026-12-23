@@ -7,7 +7,7 @@ live at **[247420.xyz](https://247420.xyz)**.
 
 ## the server
 
-247420 opened on discord in october 2017. the server describes itself as "the brain
+247420 is a discord server. it describes itself as "the brain
 casino. 24 hours a day, 7 days a week, 420 ideas a minute." most of the projects
 listed on the site started as a message in one of its channels.
 
@@ -22,7 +22,7 @@ there are two ways in:
 
 the home, community and chat pages show the server as it is right now: member and
 online counts from discord's public invite and widget endpoints, who is in voice, the
-bridge's heartbeat, and how many bridged messages each channel saw in the last week,
+bridge's heartbeat, and how many bridged messages each channel saw this week,
 read straight from the relays. nothing on those pages is a hardcoded number.
 
 ## what this repo is
@@ -35,7 +35,7 @@ SDK, with hash routing.
 |---|---|
 | `#/home` | the server right now, latest work, the actively developed projects, skills |
 | `#/projects` | the full catalog by category, with active / quiet / archived status |
-| `#/p/<slug>` | one project: what it is, what changed lately, install, metadata |
+| `#/p/<slug>` | one project: what it is, what's new, install, metadata |
 | `#/chat` | the server in zellous, embedded; `#/chat/<channel>` opens one channel |
 | `#/community` | the server, its channels, ways in, house rules |
 | `#/tv` | a tv channel on a shared UTC clock, from a 183-week archive |
