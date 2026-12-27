@@ -6,6 +6,7 @@ import VideoPlayer from './lib/video.js';
 import Music from './lib/music.js';
 import { renderGuide } from './lib/guide-grid.js';
 import { installTvUi } from './lib/tv-ui.js';
+import { syncHomeScreen } from './lib/home-screen.js';
 import { loadRoom, onRoomChange, roomState } from './lib/room.js';
 
 const router = new Router({ fallback: pages.home });
@@ -21,6 +22,9 @@ window.__debug.showcase = () => loadShowcase();
 window.__debug.blogPosts = () => loadBlogPosts();
 window.__debug.room = () => roomState();
 onRoomChange(() => router.render());
+const tuneHomeScreen = () => syncHomeScreen(player);
+setInterval(tuneHomeScreen, 5000);
+document.addEventListener('visibilitychange', tuneHomeScreen);
 const ROOM_ROUTES = /^#\/(home|community|lore|chat)?(\/|$)/;
 function roomRouteActive() { return !location.hash || location.hash === '#/' || ROOM_ROUTES.test(location.hash); }
 setInterval(() => { if (roomRouteActive() && document.visibilityState === 'visible') loadRoom(); }, 60000);
@@ -109,7 +113,8 @@ function startTvTick() {
 function handleRouteChange() {
     const tvPlayerEl = document.getElementById('tv-player');
     window.__music.setTvActive(!!tvPlayerEl);
-    if (tvPlayerEl && !player.videoElement) {
+    if (!tvPlayerEl) document.body.classList.remove('tv-theatre');
+    if (tvPlayerEl && !tvPlayerEl.contains(player.videoElement)) {
         player.container = null;
         player.init('tv-player').then(() => renderTv()).catch(e => console.error('TV init error:', e));
     } else if (!tvPlayerEl && !player.scheduler.schedule.length) {
@@ -117,8 +122,8 @@ function handleRouteChange() {
     }
     player.scheduler.getUpcomingSlots();
     if (tvPlayerEl) { startTvTick(); }
-    if (player.scheduler.schedule.length) renderTv();
-    else player.loadSchedule().then(() => renderTv()).catch(() => {});
+    if (player.scheduler.schedule.length) { renderTv(); tuneHomeScreen(); }
+    else player.loadSchedule().then(() => { renderTv(); tuneHomeScreen(); }).catch(() => {});
 }
 
 function syncFromHash() {

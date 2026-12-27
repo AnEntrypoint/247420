@@ -13,9 +13,11 @@ SPA with hash routing (`#/home` `#/projects` `#/p/<code>` `#/chat` `#/chat/<chan
 
 | File | Role |
 |---|---|
-| `lib/components.js` | Home, projects, project, skills, blog, oscraft pages + the route map. `Shell()` (also `window.__shell`, so `chat.js`/`community.js`/`tv-page.js` reuse chrome without a circular import) wraps `AppShell` with the nav and a crumb whose right slot holds the music toggle (icon-only at <=480px; omitted on `#/tv`, where music is paused). Router comes from the SDK. |
+| `lib/components.js` | Home, projects, project, skills, blog, oscraft pages + the route map. `Shell()` (also `window.__shell`, so `chat.js`/`community.js`/`tv-page.js` reuse chrome without a circular import) wraps `AppShell` with the nav and a crumb (trail shown only below top level) whose right slot holds the music toggle (icon-only at <=480px; omitted on `#/tv`, where music is paused). Router comes from the SDK. |
 | `lib/room.js` | Single source for the server: `ROOM` (zellous server id, guild id, invite code, relays), `DISCORD_INVITE`, zellous/discord deep links, and `loadRoom()` (live state, see "Community and the zellous bridge"). `verify.mjs` fails if any other file hardcodes an invite or zellous URL. |
-| `lib/chat.js` | `#/chat` (zellous embedded in a keyed iframe), `RoomPanel`, `ChannelsPanel`, bridge/trust fact panels. |
+| `lib/chat.js` | `#/chat` (full-height keyed zellous iframe, `#chat-about` below), `RoomPanel`, `ChannelsPanel`, bridge/trust fact panels. |
+| `lib/chat-frame.js` | zellous embed URL (`?embed=1&theme=&room=` or `&server=&channel=`) and its postMessage link (`openChannel`, `setTheme`; contract in zellous `docs/notes/embed.md`). |
+| `lib/home-screen.js` | Home TV preview: muted video following the schedule, respects save-data and reduced motion. |
 | `lib/community.js` | CommunityPage + `JoinLink`; blog cache loader (error-first: a failed fetch logs and sets `blogError()`). |
 | `lib/tv-page.js` | TvPage markup (stage, now/next, controls, tie-in panel). Player logic stays in `main.js`/`video.js`. |
 | `lib/music.js` | Persistent background audio loop, user-toggleable from the crumb button, paused while TV is active. |
@@ -26,6 +28,7 @@ SPA with hash routing (`#/home` `#/projects` `#/p/<code>` `#/chat` `#/chat/<chan
 | `lib/week-schedules.js` | Generated compact runtime module: 183 weeks, 7,800 slots, all playable URLs, no descriptions. Source archive is `tv/schedule_weeks/station_1/weeks.br` + `manifest.json`; restore with `node scripts/restore-week-schedules.mjs --write`. |
 | `main.js` | SPA entry, route registration, `renderNowNext`/`renderTv`. Enforced `<= 200` lines by verify.mjs. |
 | `styles.css` | Site-only surfaces on top of SDK CSS (~190L). |
+| `theme.css` | The site look: paper/ink tokens, `fonts/` (Bricolage, Departure Mono, OFL texts beside them), header, rows, TV, home and chat layout. |
 | `schedule.json` | Sub-hourly broadcast montage. |
 | `verify.mjs` | Live-execution verification (see above). |
 | `scripts/fetch-showcase.mjs` | Pulls `__site__` JSON from each project's gh-pages + GitHub stars/`pushed_at`/`archived`/`commits14d` → `lib/showcase.json`. Path-resolved off its own `__dirname`, so it runs in any checkout. Authenticates via `GITHUB_TOKEN` (60 → 5000 req/hr). Counts `commits14d` with `isSubstantive()`. Any GitHub API failure exits 1 **before** writing, so the deploy keeps the committed showcase instead of publishing zeroed stars/activity. |
@@ -84,10 +87,10 @@ Rules:
 
 1. **No reinvention.** Don't hand-roll a local `Topbar()`, `.expo-card`, or `.project-hero` where the SDK ships one.
 2. **Class names are the SDK's** — `.row`/`.code`/`.title`/`.sub`/`.meta`, `.panel-head`, `.cli`/`.prompt`/`.cmd`, `.ds-prose`, `.ds-manifesto`.
-3. **Allowed local CSS** (~260L): glyph color helpers (`.g-*`), `.row-glyph`, `.panel-head-link`, `.project-head/.project-glyph/.project-eyebrow/.project-body/.project-chips`, `.cli-line/.cli-cmt`, `.crumb-link/.app-crumb .crumb-right`, all `.tv-*`.
+3. **Local CSS**: surfaces go in `styles.css`; the visual identity (tokens, type, layout restyle of SDK classes) goes in `theme.css`, loaded last and scoped to `.ds-247420`.
 4. **Forbidden:** inline `style="..."` on SDK-rendered elements (`.panel`, `.row`, `.app-*`). SDK changelog v0.0.99 + this file ban it — use a class.
 
-**Theme:** `<html class="ds-247420" data-theme="auto">` is canonical; the SDK auto-inits and writes `data-theme` back. Don't override `html`/`body` background or color.
+**Theme:** `<html class="ds-247420" data-theme="auto">` is canonical; the SDK auto-inits and writes `data-theme` back. `theme.css` recolours by setting SDK tokens for paper, ink and auto, not by painting `html`/`body`.
 
 **SDK CDN**: `index.html` (CSS and JS) and `main.js` (`Router`) load `dist/247420.{css,js}` from jsDelivr **pinned to a commit SHA**, not a branch: `https://cdn.jsdelivr.net/gh/AnEntrypoint/design@<sha>/dist/...`. A floating `@main` is unusable — jsDelivr caches a branch ref for up to 12h *regardless of purge* (a purge forces a Cloudflare MISS, but jsDelivr's backend re-serves its own still-stale resolution of what `main` points to). SHA-pinned URLs come back `cache-control: immutable`, so they never go stale — and never advance, so bumping the pin is a deliberate act. unpkg's npm package is dead: `registry.npmjs.org/anentrypoint-design/latest` is unavailable, so npm is not a source. `scripts/bump-sdk-pin.mjs` does not exist — bump the three URLs by hand.
 
@@ -102,19 +105,19 @@ Rules:
 | Page | Kit | Grammar |
 |---|---|---|
 | `#/skills` / `#/skills/<id>` | `project_page` narrow | Heading+Lede, Panels per skill, use guidance, skill/prompt + source actions |
-| `#/home` | `homepage` | `C.Hero` (plain description, no slogan) + `RoomPanel` (compact) + "latest work" (8 rows by `recentAt`) + "active projects" (tier 2, click-to-expand `.row` with body, "what's new", chips, actions) + SkillsPanel |
+| `#/home` | own | `.station` masthead (mark, lede, chat/discord buttons, `HomeScreen`) + compact `RoomPanel` three-up + `.home-split` (latest work, skills) + "active projects" (tier 2, click-to-expand rows) |
 | `#/projects` | `gallery` | `C.Side` jump-nav + one Panel per category with a one-line blurb; rows show active / quiet / archived |
 | `#/p/<code>` | `project_page` | `C.Side` rail + eyebrow `code / category` + h1/Lede/body + what's new + chips/actions + install + quickstart + features + `C.Receipt` (incl. status) + contribute (issues, chat, discord) |
-| `#/chat` | `project_page` narrow | Heading+Lede + `.chat-bar` + keyed `iframe.chat-frame` + RoomPanel + ChannelsPanel + bridge/trust facts + source |
+| `#/chat` | full height | `.chat-bar` (status, how it works, new tab, discord) + keyed `iframe.chat-frame`, then lede + bridge/trust facts + source. Current zellous `main` ignores `embed=1` and shows its key dialog until the embed branch is merged there. |
 | `#/community` | `project_page` narrow | Heading + Lede with live member count + the guild's own description as a quote + RoomPanel + ways in + ChannelsPanel + house rules |
-| `#/tv` | none | `.tv-stage` + `.tv-nownext` strip + `.tv-guide-overlay` + "how the channel works" Panel; fullscreen calls `requestFullscreen()` on `.tv-stage` |
+| `#/tv` | none | `.tv-stage` + `.tv-nownext` strip + `.tv-guide-overlay` + "how the channel works" Panel; theatre exits by button or Esc; fullscreen calls `requestFullscreen()` on `.tv-stage`; the player re-inits whenever the stage no longer holds its video |
 | `#/oscraft` | `project_page` narrow | links `https://lanmower.github.io/oscraft/` (now the bevy-jayzee wasm client; the old `/js/client/play.html` 404s) and the source repo; no iframe |
 
 No KPI strips, manifesto sections, decorative chips, uppercase eyebrows or slogan heroes: those read as generated filler and were removed on purpose. Copy states what a thing does, in lowercase site voice, with numbers only where they are measured. **Don't date the copy**: no founding year, months, day ranges ("december 19-21", "on 2026-11-26") or "in the last 14 days" in user-facing text or catalog `sub`/`body`/`recent`, and no date tags. `recent` (shown as "what's new") is written in the present tense as what the project has; `recentAt` only orders "latest work" and is never displayed. Blog post dates and live readings ("heartbeat 13s ago", "this week") are the exceptions.
 
 ## Community and the zellous bridge
 
-The 247420 Discord guild (`367741339393327104`; copy never states a founding year or a fixed member count — counts are live) is bridged both ways to a zellous server by `zellous-discord`. zellous is a Discord-like client on public Nostr relays at `https://anentrypoint.github.io/zellous/nostr-chat/`. Deep links: `?room=<serverId>` opens the join preview, `?server=<serverId>&channel=<channelId>` opens a channel. The app sets no frame-ancestors/X-Frame-Options, so `#/chat` embeds it; the iframe must stay keyed (`zellous-frame`) or the 60s room refresh reloads it and drops the user's session. First visit shows zellous's own "choose your key" modal; keys live in the frame's storage partition for 247420.xyz.
+The 247420 Discord guild (`367741339393327104`; copy never states a founding year or a fixed member count — counts are live) is bridged both ways to a zellous server by `zellous-discord`. zellous is a Discord-like client on public Nostr relays at `https://anentrypoint.github.io/zellous/nostr-chat/`. Deep links: `?room=<serverId>` opens the join preview, `?server=<serverId>&channel=<channelId>` opens a channel. The app sets no frame-ancestors/X-Frame-Options, so `#/chat` embeds it; the iframe must stay keyed (`zellous-frame`) or the 60s room refresh reloads it and drops the user's session. A keyless visitor reads first and picks a key on joining (embed mode); keys live in the frame's storage partition for 247420.xyz.
 
 `loadRoom()` (`lib/room.js`) reads, in parallel, with a 60s cache and `Promise.allSettled` so one source failing still shows the other (failures `console.error` and set `discordError`/`bridgeError`, never a fake number):
 - Discord: `discord.com/api/v10/invites/<code>?with_counts=true` (members, online, guild description) and `discord.com/api/guilds/<id>/widget.json` (voice channels, members in voice). Both send CORS for any origin.
@@ -162,15 +165,7 @@ Compacted per INVARIANT 3 (this file exceeded 30kb on 2026-10-06). One line per 
 | Date | Notes |
 |---|---|
 | 2026-10-07 skills | Separate curated Skills navigation/list/detail routes for lean, dada, engage, gm, faiku, pimpmyskill; shared home/org feature panel; gm/lean omitted from general works/categories while legacy project routes remain. Public sources and prompt Pages verified; browser DOM witnessed 15 routes at 390px, themes + nav/row clicks at 1536px, 1 header/banner, zero overflow/loose rows. Required first-party comment sweep completed; verified missing operational notes compacted here. |
-| 2026-05-01 | CI/DNS/200L-gate/video/routing baseline verified. `window.__debug` read-only caveat added. |
-| 2026-05-19 | Design refresh to SDK ≥ v0.0.113; components.js delegates chrome+content to `C.*`; styles.css trimmed to site-only surfaces. |
-| 2026-05-19 pm | Pro-rata kit migration: all pages mapped to SDK kits (~285L local CSS deleted). Browser-witnessed all routes + themes. |
-| 2026-06-04 | Merged chrome bar; SDK rebuild + push (npm publish blocked, no auth). Browser-witnessed live, mobile 390px clean. |
-| 2026-06-04 pm | Activity ranking introduced (`commits14d`, `activityFor`/`rankByActivity`); gm-cc archival 404 fixed. |
-| 2026-06-21 | CI added; two portability bugs fixed (`__dirname`/`fileURLToPath`); catalog 27→40; glyph sweep + `lint-glyphs.mjs` added. |
-| 2026-08-12 | Archive exclusion tightened; org reach-for-first made activity-derived (was hardcoded `['gm','thebird']`); CDN switched unpkg → jsDelivr; blog route merged. |
-| 2026-08-13 | `tier !== 0` bug fixed → `tier === 2`; `test.js` (198L of source-text-echo assertions) deleted in favour of `verify.mjs`; upstream `gm` SKILL.md given a "no test files, ever" invariant + `gm-continue` closeout check. |
-| 2026-08-13 pm | Double title bar root-caused in SDK `AppShell`; CDN switched jsDelivr → raw.githack. |
+| 2026-05 to 08 | Baseline CI/DNS/routing; migration to SDK kits; merged chrome bar; activity ranking and the `tier === 2` fix; `verify.mjs` replaced source-echo tests; glyph guard; CDN moves (now jsDelivr by SHA). |
 | 2026-10-06 | "Certificate error" was Pages-off: squashed `Initial commit` (c2a7513) had dropped `.github/`. Pages re-enabled, workflows re-authored, `.gitignore` added, `check-pipeline.mjs` guard added, cert re-issued to 2027-01-04. |
 | 2026-10-06 catalog | Catalog 44→37 (+15 with ≥2 substantive commits in 14d, −22 stale). Sweep filters extracted to `scripts/lib/sweep.mjs`; report-only `sync-catalog.mjs` added. Witnessed live. |
 | 2026-10-06 sdk-pin | Pin was orphaned (`4349f3af…` 422s upstream, served only from jsDelivr cache). Re-pinned across all three URLs to `f53a112…` (design `main`, v1.0.34); JS 742,725→582,445 B, CSS 857,768→580,420 B. Witnessed live: hero h1 116→56px, ink bg rgb(26,26,26)→rgb(15,15,15). |
@@ -180,6 +175,7 @@ Compacted per INVARIANT 3 (this file exceeded 30kb on 2026-10-06). One line per 
 | 2026-10-07 comment sweep | Removed source documentation comments while preserving executable code, strings, shebangs and SDK CSS rules; kept verified music/blog/schedule behavior here and corrected the documented showcase-filter discrepancy. |
 | 2026-12-22 content + zellous | Site rewritten from 12,686 org commits: catalog 66→68, copy re-derived from READMEs and commit logs, generated-looking design removed (KPI strip, manifestos, decorative chips, uppercase eyebrows, slogan hero, Google Fonts, floating music pill, false "1,300+ since 2018"). Added `#/chat` (zellous, per-channel deep links), `lib/room.js` live state, `#/projects`. Fixed dead oscraft URL, invalid installs, silent showcase/blog fetch failures, collector zeroing on API errors. Witnessed 12 routes × 1440/390 × paper/ink; chat iframe survives a forced refresh. PR AnEntrypoint/247420#1 (4af5325). SDK pin left at f53a112 (design main is 35b9cc7, unwitnessed). |
 | 2026-12-23 undated copy | Owner: "the wording shouldnt be so date oriented". Rewrote 57 catalog fields from month/day-range narration ("december 19-21 added…", "on 2026-11-26…") to present-tense descriptions; dropped `2026-nov`/`wip` tags; replaced four "public description is empty" filler entries (solanaras, ccm, thorns, webrig) with copy from their READMEs. Pages: no founding year in hero/community/meta, "lately" → "what's new" with no last-commit date, latest-work rows show the code not a date, work-row meta open/close, receipt shows status not a 14-day count, projects/not-found/blog/oscraft ledes undated. Ported the music-hidden-on-TV idea from the unmerged `claude/gallant-hypatia-tsmvvo`. |
+| 2026-12-27 redesign + embed | New look (`theme.css`, self-hosted fonts, station masthead with live TV, full-height chat); zellous embed mode built on zellous branch `claude/adoring-fermat-57z8dr`. Fixed TV not returning after leaving the page, clipped guide titles, no theatre exit on touch; corrected stale "voice hub" copy (zellous and wireweave are a mesh). Witnessed 390/820/1440 in both themes against a read-only live room. |
 
 **Witnessing a client-side change locally:** `python -m http.server` lets the browser cache the module graph, so an edit looks like it did nothing — serve with `Cache-Control: no-store`. And prefer the `cdp` verb over `browser` when a run must be trusted: `browser` was seen evaluating against a stale/blank document and swallowing the real `pageErrors`, and it hung past a 300s caller timeout twice. |
 
