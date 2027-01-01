@@ -32,7 +32,7 @@ html.ds-247420[data-theme="auto"] {
 .ds-247420 .app-chrome > .app-topbar > nav a:hover { background: var(--hover); color: var(--fg); }
 .ds-247420 .app-chrome > .app-topbar > nav a.active { background: var(--active); color: var(--strong); }
 .ds-247420 .app-topbar-theme, .ds-247420 .app-topbar-theme * { border-left: 0; }
-.ds-247420 .app-topbar-theme::before { content: none; }
+.ds-247420 .app-chrome > .app-topbar > .app-topbar-theme::before { display: none; }
 .ds-247420 .app-topbar-theme .btn, .ds-247420 .app-topbar-theme button, .ds-247420 .app-crumb .music-btn, .ds-247420 .app-crumb { font-family: var(--ff-body); font-size: 13px; font-weight: 500; }
 .ds-247420 .app-side { background: var(--side); }
 
