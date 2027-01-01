@@ -133,7 +133,7 @@ The 247420 Discord guild (`367741339393327104`; copy never states a founding yea
 
 `loadRoom()` (`lib/room.js`) reads, in parallel, with a 60s cache and `Promise.allSettled` so one source failing still shows the other (failures `console.error` and set `discordError`/`bridgeError`, never a fake number):
 - Discord: `discord.com/api/v10/invites/<code>?with_counts=true` (members, online, guild description) and `discord.com/api/guilds/<id>/widget.json` (voice channels, members in voice). Both send CORS for any origin.
-- Nostr (kind 30078, author = server owner `988af764…`): `zellous-discover:<serverId>` (discover listing), `zellous-channels-bridge:<serverId>` (bridged channel list), `zellous-member:<serverId>:<pubkey>` (verifies the bridge key holds the `bridge` role), `zellous-voice-guests:<roomId>` heartbeats (bridge "up" if one is <150s old). Weekly activity counts kind 42 events whose `#e` is `sha256(serverId + ':' + channelId)`. NSFW channels are filtered out.
+- Nostr (kind 30078, author = server owner `988af764…`): `zellous-discover:<serverId>` (discover listing), `zellous-channels-bridge:<serverId>` (bridged channel list), `zellous-member:<serverId>:<pubkey>` (verifies the bridge key holds the `bridge` role), `zellous-voice-guests:<roomId>` heartbeats (bridge "up" if one is <11 min old: the bridge was measured beating every 2.5 to 5 min). Weekly activity counts kind 42 events whose `#e` is `sha256(serverId + ':' + channelId)`. NSFW channels are filtered out.
 
 `window.__debug.room()` returns the live state. Rule for anyone probing this: **never join the bridged server or open its voice from an automated browser** — joining publishes a "joined the party" message into the Discord channel. Read-only relay queries and the join preview are safe.
 
