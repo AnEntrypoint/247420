@@ -68,8 +68,7 @@ const [purged] = await new PurgeCSS().purge({
     safelist: { standard: [/^ds-247420/, /^ds-alert-/, /^ds-avatar/, /^ds-dot/, /^ds-icon-btn-/, /^glyph-/, /^btn-/, /^panel-/, /^rail-/, /^tone-/, /^is-/] },
 });
 const sheets = [purged.css, read('styles.css'), read('theme.css')].join('\n');
-const minified = (await esbuild.transform(sheets, { loader: 'css', minify: true, legalComments: 'none', charset: 'utf8' })).code;
-const css = minified.replace(/url\(("?)(fonts\/[^)"]+\.woff2)\1\)/g, (all, quote, file) => 'url(data:font/woff2;base64,' + fs.readFileSync(path.join(root, file)).toString('base64') + ')');
+const css = (await esbuild.transform(sheets, { loader: 'css', minify: true, legalComments: 'none', charset: 'utf8' })).code;
 if (/url\(["']?(?!data:|#)/.test(css)) throw new Error('the stylesheet still asks for a separate file');
 if (/<\/style/i.test(css)) throw new Error('stylesheet would close its own style tag');
 
@@ -83,7 +82,6 @@ const register = '<script>if("serviceWorker" in navigator)addEventListener("load
 
 let page = html;
 page = replaceOnce(page, /href="favicon\.png"/, 'href="data:image/png;base64,' + fs.readFileSync(path.join(root, 'favicon.png')).toString('base64') + '"');
-page = replaceOnce(page, /<link rel="preload" href="fonts\/[^>]+>\s*/, '');
 page = replaceOnce(page, /<link rel="stylesheet" href="https:\/\/cdn\.jsdelivr\.net[^"]+">\s*/, '');
 page = replaceOnce(page, /<link rel="stylesheet" href="styles\.css">\s*/, '');
 page = replaceOnce(page, /<link rel="stylesheet" href="theme\.css">/, '<style>' + css + '</style>\n  ' + hints);

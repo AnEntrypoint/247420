@@ -28,7 +28,7 @@ SPA with hash routing (`#/home` `#/projects` `#/p/<code>` `#/chat` `#/chat/<chan
 | `lib/week-schedules.js` | Generated compact runtime module: 183 weeks, 7,800 slots, all playable URLs, no descriptions. Source archive is `tv/schedule_weeks/station_1/weeks.br` + `manifest.json`; restore with `node scripts/restore-week-schedules.mjs --write`. |
 | `main.js` | SPA entry, route registration, `renderNowNext`/`renderTv`. Enforced `<= 200` lines by verify.mjs. |
 | `styles.css` | Site-only surfaces on top of SDK CSS (~190L). |
-| `theme.css` | The site look: paper/ink tokens, `fonts/` (Bricolage, Departure Mono, OFL texts beside them), header, rows, TV, home and chat layout. |
+| `theme.css` | The site look, matching zellous: its dark/light tokens and system type copied from the SDK's `community-app.css` (`--g3-*`), a left channel-style sidebar above 1100px, a top bar below, rows, TV, home and chat layout. Change it with zellous so the embed in `#/chat` stays seamless. |
 | `schedule.json` | Sub-hourly broadcast montage. |
 | `verify.mjs` | Live-execution verification (see above). |
 | `scripts/fetch-showcase.mjs` | Pulls `__site__` JSON from each project's gh-pages + GitHub stars/`pushed_at`/`archived`/`commits14d` → `lib/showcase.json`. Path-resolved off its own `__dirname`, so it runs in any checkout. Authenticates via `GITHUB_TOKEN` (60 → 5000 req/hr). Counts `commits14d` with `isSubstantive()`. Any GitHub API failure exits 1 **before** writing, so the deploy keeps the committed showcase instead of publishing zeroed stars/activity. |
