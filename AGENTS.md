@@ -58,7 +58,7 @@ touch _site/.nojekyll
 
 ### The deployed bundle
 
-`scripts/build.mjs <out>` writes one `index.html` (all JS, CSS and data inline) and `sw.js`. Added for first-load speed: keep it one file, and keep the dev path (unbundled `index.html` + `main.js`) working.
+`scripts/build.mjs <out>` writes one `index.html` (all JS, CSS and data inline) and `sw.js`. Added for first-load speed: keep it one file, and keep the dev path (unbundled `index.html` + `main.js`) working. Fonts and the favicon are data URIs and the build fails if the CSS still names a file; `sw.js` is separate because browsers require it, and video and music stream on demand.
 
 - The SDK is built from source at the commit `index.html` pins (fetched into `node_modules/.cache`). `scripts/bundle/sdk.js` lists the components bundled: **a new `C().X` or `ds.x` must be added there** or it is undefined only in production.
 - `lib/data-source.js` is the one place the site reads showcase, blog and TV pool data; the build swaps it for inline values, and precomputes `buildPool` so the 2.6 MB week archive never ships.
