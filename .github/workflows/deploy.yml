@@ -25,7 +25,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Refresh showcase activity
         continue-on-error: true
@@ -42,6 +42,11 @@ jobs:
           mkdir -p _site
           rsync -a --exclude='_site' --exclude='.git' --exclude='.gm' --exclude='saved_videos' --exclude='node_modules' --exclude='.github' . _site/
           touch _site/.nojekyll
+
+      - name: Bundle the page
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/build.mjs _site
 
       - uses: actions/configure-pages@v5
 

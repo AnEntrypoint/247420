@@ -27,7 +27,7 @@ read straight from the relays. nothing on those pages is a hardcoded number.
 
 ## what this repo is
 
-a single-page app with no build step, no bundler and no framework: plain ES6 modules
+a single-page app with no framework: plain ES6 modules that run unbundled in development and are bundled into one page with esbuild for deploy,
 rendering through the [anentrypoint-design](https://github.com/AnEntrypoint/design)
 SDK, with hash routing.
 

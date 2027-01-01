@@ -2,7 +2,7 @@
 
 ## Stack & Constraints
 
-SPA with hash routing (`#/home` `#/projects` `#/p/<code>` `#/chat` `#/chat/<channelId>` `#/community` `#/tv` `#/skills` `#/skills/<id>` `#/blog` `#/oscraft`; `#/org` and `#/lore` are kept as aliases of projects and community so old links resolve). Pure ES6 modules, no build step, no bundler, no polyfills, no external framework deps — runs as-is in modern browsers.
+SPA with hash routing (`#/home` `#/projects` `#/p/<code>` `#/chat` `#/chat/<channelId>` `#/community` `#/tv` `#/skills` `#/skills/<id>` `#/blog` `#/oscraft`; `#/org` and `#/lore` are kept as aliases of projects and community so old links resolve). Pure ES6 modules, no polyfills, no external framework deps. The source tree runs as-is in modern browsers (local development); the deployed page is bundled in CI (see "The deployed bundle").
 
 - **Error-first**: errors throw with context. No silent failures, no fallbacks.
 - **No test files, ever.** Verification is live execution against real data: `node verify.mjs` loads the real `lib/projects.js` against the real `lib/showcase.json` and asserts on actual output. An assertion written next to its own fix can encode that fix's misreading, so "tests pass" only proves the code agrees with itself. Re-read the request's literal words and exercise the real system instead. Never create `*.test.js`/`*.spec.js`/`test/` or pull in jest/mocha/vitest/pytest.
@@ -40,13 +40,13 @@ SPA with hash routing (`#/home` `#/projects` `#/p/<code>` `#/chat` `#/chat/<chan
 
 Schedule format — flat array of `{ t: number, v: string, d: number, title: string, url?: string, kind?: string, seek?: number }`; `t` is seconds since UTC day start. A slot runs from its `t` to the next entry’s `t` (last ends at 86400), with playback offset `(seek || 0) + elapsed`; ads use only elapsed. Missing URLs and explicit `static` entries play static.
 
-Full TV rotation — the live player uses the 183-week archive, not `schedule.json`. `tv/schedule_weeks/station_1/weeks.br` is one Brotli-compressed concatenation of all original week JSON files; `manifest.json` records offsets, sizes and SHA-256 hashes. `lib/week-schedules.js` is generated from that archive with descriptions stripped, and imports directly as an ES6 module so Pages needs no Brotli decoder. Week 1 starts `2025-10-11T00:00:00Z`; `getCurrentWeek()` rotates modulo 183. Each week has a 7-day clock (`monday`…`sunday`) with sparse hourly slots; slots are flattened to `dayIndex * 86400 + clock`, clipped at the next slot, and played with elapsed seek. Gaps fall back to `/static.mp4`. `schedule.json` remains in the tree as a separate legacy one-day montage but is not loaded by the player.
+Full TV rotation — the live player uses the 183-week archive, not `schedule.json`. `tv/schedule_weeks/station_1/weeks.br` is one Brotli-compressed concatenation of all original week JSON files; `manifest.json` records offsets, sizes and SHA-256 hashes. `lib/week-schedules.js` is generated from that archive with descriptions stripped, and imports as an ES6 module in development; the deployed bundle carries only the precomputed pool. Week 1 starts `2025-10-11T00:00:00Z`; `getCurrentWeek()` rotates modulo 183. Each week has a 7-day clock (`monday`…`sunday`) with sparse hourly slots; slots are flattened to `dayIndex * 86400 + clock`, clipped at the next slot, and played with elapsed seek. Gaps fall back to `/static.mp4`. `schedule.json` remains in the tree as a separate legacy one-day montage but is not loaded by the player.
 
 ## CI/CD — how 247420.xyz gets built and deployed
 
-`ci.yml` (on push + PR): `node scripts/check-pipeline.mjs`, `node verify.mjs`, `node scripts/lint-glyphs.mjs`. No build step, no suite.
+`ci.yml` (on push + PR): `node scripts/check-pipeline.mjs`, `node verify.mjs`, `node scripts/lint-glyphs.mjs`, then `npm ci` + `node scripts/build.mjs`. No suite.
 
-`deploy.yml` (on push to `main` + `workflow_dispatch`): refresh showcase (`continue-on-error: true`) → pipeline guard → build `_site` → Pages deploy.
+`deploy.yml` (on push to `main` + `workflow_dispatch`): refresh showcase (`continue-on-error: true`) → pipeline guard → copy the tree to `_site` → `node scripts/build.mjs _site` → Pages deploy.
 
 ```bash
 mkdir -p _site
@@ -55,6 +55,18 @@ touch _site/.nojekyll
 ```
 
 `CNAME` (containing `247420.xyz`) in repo root tells Pages the custom domain; `.nojekyll` disables Jekyll. `.gm` is excluded so orchestrator state never reaches a public site.
+
+### The deployed bundle
+
+`scripts/build.mjs <out>` writes one `index.html` (all JS, CSS and data inline) and `sw.js`. Added for first-load speed: keep it one file, and keep the dev path (unbundled `index.html` + `main.js`) working.
+
+- The SDK is built from source at the commit `index.html` pins (fetched into `node_modules/.cache`). `scripts/bundle/sdk.js` lists the components bundled: **a new `C().X` or `ds.x` must be added there** or it is undefined only in production.
+- `lib/data-source.js` is the one place the site reads showcase, blog and TV pool data; the build swaps it for inline values, and precomputes `buildPool` so the 2.6 MB week archive never ships.
+- PurgeCSS trims the SDK stylesheet only. A class name assembled at runtime (`'seg' + n`) is invisible to it: site CSS is never purged, and SDK prefixes are safelisted in the build.
+- The first paint comes before the schedule work (`afterPaint` in `lib/video.js`); music is `preload="none"`; the home video starts after `load`.
+- `sw.js` serves the cached page first and refreshes it behind, so a deploy shows on a visitor's second load.
+- Pages compresses with gzip only (witnessed with `Accept-Encoding: br`). Brotli needs a CDN in front of the domain.
+- Check a build change by comparing computed styles of every element between the source tree and `_site`, including TV guide, theatre and phone width.
 
 ### DNS (gen.xyz registrar)
 
@@ -164,18 +176,15 @@ Compacted per INVARIANT 3 (this file exceeded 30kb on 2026-10-06). One line per 
 
 | Date | Notes |
 |---|---|
-| 2026-10-07 skills | Separate curated Skills navigation/list/detail routes for lean, dada, engage, gm, faiku, pimpmyskill; shared home/org feature panel; gm/lean omitted from general works/categories while legacy project routes remain. Public sources and prompt Pages verified; browser DOM witnessed 15 routes at 390px, themes + nav/row clicks at 1536px, 1 header/banner, zero overflow/loose rows. Required first-party comment sweep completed; verified missing operational notes compacted here. |
+| 2026-10-07 skills | Separate curated Skills navigation/list/detail routes for lean, dada, engage, gm, faiku, pimpmyskill; shared home/org feature panel; gm/lean omitted from general works/categories while legacy project routes remain. Witnessed 15 routes at 390px and 1536px. |
 | 2026-05 to 08 | Baseline CI/DNS/routing; migration to SDK kits; merged chrome bar; activity ranking and the `tier === 2` fix; `verify.mjs` replaced source-echo tests; glyph guard; CDN moves (now jsDelivr by SHA). |
-| 2026-10-06 | "Certificate error" was Pages-off: squashed `Initial commit` (c2a7513) had dropped `.github/`. Pages re-enabled, workflows re-authored, `.gitignore` added, `check-pipeline.mjs` guard added, cert re-issued to 2027-01-04. |
-| 2026-10-06 catalog | Catalog 44→37 (+15 with ≥2 substantive commits in 14d, −22 stale). Sweep filters extracted to `scripts/lib/sweep.mjs`; report-only `sync-catalog.mjs` added. Witnessed live. |
-| 2026-10-06 sdk-pin | Pin was orphaned (`4349f3af…` 422s upstream, served only from jsDelivr cache). Re-pinned across all three URLs to `f53a112…` (design `main`, v1.0.34); JS 742,725→582,445 B, CSS 857,768→580,420 B. Witnessed live: hero h1 116→56px, ink bg rgb(26,26,26)→rgb(15,15,15). |
-| 2026-10-06 pro-rata | SDK-overwrite audit: deleted local connected-row geometry (SDK 1.0.34 ships `.row-list`), a duplicated `.work-detail-chips` rule and three tap-target floors the kit now ships; row stacks made direct children of `div.row-list` with detail as `.ds-row-detail` inside the row. Witnessed at 1536px + 390px on a `no-store` server. commit 84e67c1df4. |
-| 2026-10-06 pro-rata 2–4 | Confirming passes. `.app-crumb .crumb-right` scoped to `.ds-247420`, SDK-owned `margin-left` dropped; `.community-row .sub` deleted (lost the cascade 0,3,0 vs 0,5,0, computed 6px was the SDK value). An earlier row wrongly said `C().Row({detail})` emits no `<pre>`: it does (`Qe("pre",{class:"ds-row-detail"},pe)`), corrected after rendering both forms via `ds.applyDiff`. Lesson: judge overrides by computed value on the live element, and observe the case you are describing. |
+| 2026-10-06 audits | Catalog 44→37 (`sweep.mjs`, report-only `sync-catalog.mjs`); orphaned SDK pin replaced with `f53a112`; duplicated local CSS deleted in favour of SDK `.row-list` and tap floors. Lesson: judge an override by the computed value on the live element, and observe the case you describe. |
 | 2026-11-10 org content | Catalog +29 repos (codes 099–127) from descriptions, Pages `__site__` metadata and commit messages; showcase refreshed to 66. TV/community copy corrected (the player uses the 183-week archive, not a live Discord clip queue). Witnessed at 1536px/390px; CI + deploy green on 23caa43. |
 | 2026-10-07 comment sweep | Removed source documentation comments while preserving executable code, strings, shebangs and SDK CSS rules; kept verified music/blog/schedule behavior here and corrected the documented showcase-filter discrepancy. |
 | 2026-12-22 content + zellous | Site rewritten from 12,686 org commits: catalog 66→68, copy re-derived from READMEs and commit logs, generated-looking design removed (KPI strip, manifestos, decorative chips, uppercase eyebrows, slogan hero, Google Fonts, floating music pill, false "1,300+ since 2018"). Added `#/chat` (zellous, per-channel deep links), `lib/room.js` live state, `#/projects`. Fixed dead oscraft URL, invalid installs, silent showcase/blog fetch failures, collector zeroing on API errors. Witnessed 12 routes × 1440/390 × paper/ink; chat iframe survives a forced refresh. PR AnEntrypoint/247420#1 (4af5325). SDK pin left at f53a112 (design main is 35b9cc7, unwitnessed). |
 | 2026-12-23 undated copy | Owner: "the wording shouldnt be so date oriented". Rewrote 57 catalog fields from month/day-range narration ("december 19-21 added…", "on 2026-11-26…") to present-tense descriptions; dropped `2026-nov`/`wip` tags; replaced four "public description is empty" filler entries (solanaras, ccm, thorns, webrig) with copy from their READMEs. Pages: no founding year in hero/community/meta, "lately" → "what's new" with no last-commit date, latest-work rows show the code not a date, work-row meta open/close, receipt shows status not a 14-day count, projects/not-found/blog/oscraft ledes undated. Ported the music-hidden-on-TV idea from the unmerged `claude/gallant-hypatia-tsmvvo`. |
 | 2026-12-27 redesign + embed | New look (`theme.css`, self-hosted fonts, station masthead with live TV, full-height chat); zellous embed mode (zellous a7e2901). Fixed TV not returning after leaving the page, clipped guide titles, no theatre exit on touch; corrected stale "voice hub" copy (zellous and wireweave are a mesh). Witnessed 390/820/1440 in both themes against a read-only live room. |
+| 2027-01-01 bundle | Single inlined page built by esbuild in CI, service worker, TV week generation 202→76 ms (identical for 144 weeks). Local throttled phone: usable 0.8→0.5 s, 28→3 requests. |
 
 **Witnessing a client-side change locally:** `python -m http.server` lets the browser cache the module graph, so an edit looks like it did nothing — serve with `Cache-Control: no-store`. And prefer the `cdp` verb over `browser` when a run must be trusted: `browser` was seen evaluating against a stale/blank document and swallowing the real `pageErrors`, and it hung past a 300s caller timeout twice. |
 

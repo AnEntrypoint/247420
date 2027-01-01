@@ -1,0 +1,12 @@
+{
+  "name": "247420",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "purgecss": "7.0.2"
+  }
+}

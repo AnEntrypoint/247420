@@ -15,7 +15,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Guard pipeline presence
         run: node scripts/check-pipeline.mjs
@@ -25,3 +25,8 @@ jobs:
 
       - name: Decorative glyph guard
         run: node scripts/lint-glyphs.mjs
+
+      - name: Bundle the page
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/build.mjs
